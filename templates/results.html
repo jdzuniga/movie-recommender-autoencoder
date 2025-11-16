@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Results</title>
+</head>
+<body>
+  <h1>Search Results</h1>
+  {% if results %}
+    <ul>
+      {% for movie in results %}
+        <li>
+          {{ movie['primaryTitle'] }} ({{ movie['startYear'] }})
+          <a href="{{ url_for('show_recommendations', movie_idx=movie['row_idx']) }}">View Recommendations</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No matches found.</p>
+  {% endif %}
+  <a href="{{ url_for('index') }}">Back</a>
+</body>
+</html>

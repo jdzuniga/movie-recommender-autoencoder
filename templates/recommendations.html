@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recommendations for {{ movie['primaryTitle'] }}</title>
+</head>
+<body>
+  <h1>Recommendations for {{ movie['primaryTitle'] }} ({{ movie['startYear'] }})</h1>
+  <ul>
+    {% for rec in recs %}
+      <li>{{ rec['primaryTitle'] }} ({{ rec['startYear'] }}) — Similarity: {{ "%.3f"|format(rec['similarity']) }}</li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('index') }}">Back</a>
+</body>
+</html>
